@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>Nova AI - Creative Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b16;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25283a}
+.logo{font-size:25px;font-weight:800;color:#a78bfa}
+.logo span{color:#fff}
+.tag{font-size:11px;color:#a78bfa;border:1px solid #514080;padding:6px 10px;border-radius:20px}
+main{max-width:850px;margin:auto;padding:25px 18px}
+.hero{text-align:center;padding:35px 5px}
+.hero h1{font-size:36px;margin:10px 0;background:linear-gradient(90deg,#a78bfa,#60a5fa);color:transparent;background-clip:text}
+.hero p{color:#a5a8bb;line-height:1.6}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
+.tab{padding:15px 5px;border:1px solid #30334a;border-radius:13px;background:#141729;color:#c6c8d7;font-size:14px}
+.tab.active{background:#302451;border-color:#a78bfa;color:#fff}
+.panel{background:#141729;border:1px solid #30334a;border-radius:19px;padding:20px}
+.panel h2{margin:0 0 8px;font-size:21px}
+.muted{color:#a5a8bb;font-size:13px;line-height:1.5}
+label{display:block;margin:20px 0 9px;font-size:14px}
+textarea,select{width:100%;padding:14px;background:#0b0e1c;border:1px solid #393d55;border-radius:11px;color:white;font-size:15px;outline:none}
+textarea{height:120px;resize:vertical}
+select{margin-top:5px}
+.generate{width:100%;padding:16px;margin-top:20px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b5cf6,#4779ef);color:white;font-weight:bold;font-size:16px}
+.result{margin-top:18px;padding:18px;background:#0b0e1c;border:1px dashed #55506f;border-radius:12px;text-align:center;color:#b8b9ca;line-height:1.6}
+.hidden{display:none}
+footer{text-align:center;padding:30px 10px;color:#777c92;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NOVA <span>AI</span></div>
+<div class="tag">CREATIVE STUDIO</div>
+</header>
+<main>
+<section class="hero">
+<div style="font-size:38px">✦</div>
+<h1>Create Beyond Limits</h1>
+<p>Your creative world starts here.<br>Explore AI Image, Video and Music creation.</p>
+</section>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('image',this)">🎨 Image</button>
+<button class="tab" onclick="showTab('video',this)">🎬 Video</button>
+<button class="tab" onclick="showTab('music',this)">🎵 Music</button>
+</div>
+
+<section class="panel">
+<div id="image">
+<h2>AI Image Studio</h2>
+<p class="muted">Turn your imagination into beautiful images.</p>
+<label>Describe your image</label>
+<textarea id="imagePrompt" placeholder="A beautiful cinematic landscape at golden hour..."></textarea>
+<label>Image style</label>
+<select id="imageStyle">
+<option>Photorealistic</option>
+<option>Cinematic</option>
+<option>Digital Art</option>
+<option>Anime</option>
+<option>Nature Photography</option>
+</select>
+<button class="generate" onclick="makePreview('image')">Create Image ✦</button>
+</div>
+
+<div id="video" class="hidden">
+<h2>AI Video Studio</h2>
+<p class="muted">Bring your ideas to life with AI video.</p>
+<label>Describe your video</label>
+<textarea id="videoPrompt" placeholder="A cinematic camera movement through a beautiful flower garden..."></textarea>
+<label>Video duration</label>
+<select id="videoDuration">
+<option>5 seconds</option>
+<option>10 seconds</option>
+<option>15 seconds</option>
+</select>
+<label>Video quality</label>
+<select>
+<option>HD - 720p</option>
+<option>Full HD - 1080p</option>
+</select>
+<button class="generate" onclick="makePreview('video')">Create Video ✦</button>
+</div>
+
+<div id="music" class="hidden">
+<h2>AI Music Studio</h2>
+<p class="muted">Explore your musical imagination.</p>
+<label>Describe your music</label>
+<textarea id="musicPrompt" placeholder="Peaceful instrumental music with piano and soft strings..."></textarea>
+<label>Music genre</label>
+<select>
+<option>Ambient</option>
+<option>Pop</option>
+<option>Cinematic</option>
+<option>Electronic</option>
+<option>Classical</option>
+</select>
+<button class="generate" onclick="makePreview('music')">Create Music ✦</button>
+</div>
+
+<div id="result" class="result">
+✦ Your creative workspace is ready.<br>
+Choose a studio and enter your idea.
+</div>
+</section>
+</main>
+<footer>
+NOVA AI © 2026 · Imagine. Create. Inspire.<br>
+AI generation services will be connected in a future version.
+</footer>
+<script>
+function showTab(name,button){
+['image','video','music'].forEach(id=>{
+document.getElementById(id).classList.toggle('hidden',id!==name);
+});
+document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('result').innerHTML='✦ Your '+name+' workspace is ready. Enter your idea above.';
+}
+function makePreview(type){
+let field=document.getElementById(type+'Prompt');
+let prompt=field.value.trim();
+if(!prompt){
+document.getElementById('result').textContent='Please describe what you want to create first.';
+return;
+}
+document.getElementById('result').innerHTML='Your '+type+' prompt has been prepared!<br><br>AI generation is not connected yet. This is the first design prototype of Nova AI.';
+}
+</script>
+</body>
+</html>
